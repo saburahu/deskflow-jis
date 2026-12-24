@@ -1,6 +1,6 @@
 # Deskflow macOS JIS 1.27.0-jis.1
 
-非公式 Apple Silicon 版。公式 deskflow/deskflow の v1.27.0 がベースです。リポジトリ名は歴史的理由で synergy ですが、中身は Deskflow です。
+非公式 Apple Silicon 版。公式 deskflow/deskflow の v1.27.0 がベースです。[リリース一覧](https://github.com/saburahu/deskflow-jis/releases)から取得できます。
 
 Mac サーバーの JIS ￥キーが単独の U+00A5 に変換された場合、U+005C を送ります。Shift＋￥のパイプ、他言語の記号、複数文字の変換結果、英数・かなは既存の処理を通します。すべてのクライアントに適用され、このキーから円記号そのものを送りたい場合には適しません。
 

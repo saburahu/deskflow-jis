@@ -6,4 +6,4 @@ Deskflow developers, Synergy App Ltd, Nick Bolton, Chris Schoeneman and contribu
 
 Includes dynamically linked Qt 6.8.3 (Qt Base, SVG, translations), copyright The Qt Company Ltd and contributors. See LICENSES/Qt for licenses and attribution. OpenSSL 4.1.1 is statically linked under the Deskflow exception. See LICENSES/OpenSSL.txt (Apache 2.0) and OpenSSL-AUTHORS.md.
 
-Complete source and build scripts are available alongside the application at https://github.com/saburahu/synergy/releases/tag/v1.27.0-macos-jis.1 (Deskflow source and separate qtbase, qtsvg, qttranslations and openssl archives).
+Complete source and build scripts are available alongside the application at https://github.com/saburahu/deskflow-jis/releases/tag/v1.27.0-macos-jis.1 (Deskflow source and separate qtbase, qtsvg, qttranslations and openssl archives).
