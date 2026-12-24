@@ -4,7 +4,7 @@
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2011 Nick Bolton
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
- * Modified 2026-12-23 by saburahu for JIS yen translation. OpenSSL exception retained.
+ * Modified 2026-12-24 by saburahu for JIS yen translation. OpenSSL exception retained.
  */
 
 #include "OSXKeyStateTests.h"
@@ -66,6 +66,44 @@ void OSXKeyStateTests::jisYen()
   for (UniChar ch : {0x005c, 0x007c, 0x0040, 0x0023, 0x00a7, 0x00b1, 0x005b, 0x005d}) {
     QCOMPARE(normalizeJisYen(kVK_JIS_Yen, 1, ch), ch);
   }
+}
+
+void OSXKeyStateTests::jisEvents()
+{
+  deskflow::KeyMap keyMap;
+  EventQueue eventQueue;
+  OSXKeyState state(&eventQueue, keyMap, {"en"}, true);
+  auto check = [&](CGKeyCode code, CGEventFlags flags, KeyID expected) {
+    OSXKeyState::KeyIDs ids;
+    for (int phase = 0; phase < 3; ++phase) {
+      auto event = CGEventCreateKeyboardEvent(nullptr, code, phase != 2);
+      QVERIFY(event);
+      CGEventSetFlags(event, phase == 2 ? 0 : flags);
+      CGEventSetIntegerValueField(event, kCGKeyboardEventAutorepeat, phase == 1);
+      KeyModifierMask mask = 0;
+      auto button = state.mapKeyFromEvent(ids, &mask, event);
+      CFRelease(event);
+      QCOMPARE(button, KeyButton(code + 1));
+      QCOMPARE(ids.size(), size_t(1));
+      QCOMPARE(ids.front(), phase == 2 ? kKeyNone : expected);
+    }
+  };
+  check(kVK_JIS_Eisu, 0, kKeyZenkaku);
+  check(kVK_JIS_Kana, 0, kKeyHenkan);
+  AutoTISInputSourceRef source(TISCopyCurrentKeyboardLayoutInputSource(), CFRelease);
+  if (!source)
+    QSKIP("No keyboard layout");
+  auto id = TISGetInputSourceProperty(source.get(), kTISPropertyInputSourceID);
+  if (!id || !(CFEqual(id, CFSTR("com.apple.keylayout.US")) ||
+               CFEqual(id, CFSTR("com.apple.keylayout.USInternational-PC")) ||
+               CFEqual(id, CFSTR("com.apple.keylayout.ABC"))))
+    QSKIP("Select ABC, US or US International PC for punctuation checks");
+  const auto type = KBGetLayoutType(LMGetKbdType());
+  if (type != kKeyboardJIS && type != kKeyboardANSI)
+    QSKIP("Requires JIS or ANSI keyboard");
+  const CGKeyCode code = type == kKeyboardJIS ? int(kVK_JIS_Yen) : int(kVK_ANSI_Backslash);
+  check(code, 0, 0x005c);
+  check(code, kCGEventFlagMaskShift, 0x007c);
 }
 
 void OSXKeyStateTests::fakePollShift()

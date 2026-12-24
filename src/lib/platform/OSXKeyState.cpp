@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
- * Modified 2026-12-23 by saburahu for JIS yen translation. OpenSSL exception retained.
+ * Modified 2026-12-24 by saburahu for JIS yen translation. OpenSSL exception retained.
  */
 
 #include "platform/OSXKeyState.h"

@@ -2,7 +2,7 @@
  * Deskflow -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Chris Rizzitello <sithlord48@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
- * Modified 2026-12-23 by saburahu for JIS yen translation. OpenSSL exception retained.
+ * Modified 2026-12-24 by saburahu for JIS yen translation. OpenSSL exception retained.
  */
 #include "base/Log.h"
 
@@ -19,6 +19,7 @@ private Q_SLOTS:
   // Test are run in order top to bottom
   void mapModifiersFromOSX_OSXMask();
   void jisYen();
+  void jisEvents();
   void fakePollShift();
   void fakePollChar();
   void fakePollCharWithModifier();
