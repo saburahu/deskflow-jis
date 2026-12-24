@@ -89,6 +89,7 @@ elseif(APPLE)
     OSXEventQueueBuffer.h
     OSXKeyLayoutResource.cpp
     OSXKeyLayoutResource.h
+    OSXJisKey.h
     OSXKeyState.cpp
     OSXKeyState.h
     OSXMediaKeySupport.h

@@ -4,11 +4,13 @@
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2011 Nick Bolton
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
+ * Modified 2026-12-23 by saburahu for JIS yen translation. OpenSSL exception retained.
  */
 
 #include "OSXKeyStateTests.h"
 
 #include "base/EventQueue.h"
+#include "platform/OSXJisKey.h"
 
 #define SHIFT_ID_L kKeyShift_L
 #define SHIFT_ID_R kKeyShift_R
@@ -53,6 +55,17 @@ void OSXKeyStateTests::mapModifiersFromOSX_OSXMask()
   uint32_t numMask = 0 | kCGEventFlagMaskNumericPad;
   outMask = keyState.mapModifiersFromOSX(numMask);
   QCOMPARE(outMask, KeyModifierNumLock);
+}
+
+void OSXKeyStateTests::jisYen()
+{
+  using deskflow::normalizeJisYen;
+  QCOMPARE(normalizeJisYen(kVK_JIS_Yen, 1, 0x00a5), UniChar(0x005c));
+  QCOMPARE(normalizeJisYen(kVK_JIS_Yen, 2, 0x00a5), UniChar(0x00a5));
+  QCOMPARE(normalizeJisYen(kVK_ANSI_Backslash, 1, 0x00a5), UniChar(0x00a5));
+  for (UniChar ch : {0x005c, 0x007c, 0x0040, 0x0023, 0x00a7, 0x00b1, 0x005b, 0x005d}) {
+    QCOMPARE(normalizeJisYen(kVK_JIS_Yen, 1, ch), ch);
+  }
 }
 
 void OSXKeyStateTests::fakePollShift()

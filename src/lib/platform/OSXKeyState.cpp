@@ -3,9 +3,11 @@
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
+ * Modified 2026-12-23 by saburahu for JIS yen translation. OpenSSL exception retained.
  */
 
 #include "platform/OSXKeyState.h"
+#include "platform/OSXJisKey.h"
 #include "arch/Arch.h"
 #include "base/Log.h"
 #include "platform/OSXKeyLayoutResource.h"
@@ -389,7 +391,8 @@ KeyButton OSXKeyState::mapKeyFromEvent(KeyIDs &ids, KeyModifierMask *maskOut, CG
       if (count != 0 || m_deadKeyState == 0) {
         m_deadKeyState = 0;
         for (UniCharCount i = 0; i < count; ++i) {
-          ids.push_back(IOSXKeyResource::unicharToKeyID(chars[i]));
+          const auto ch = deskflow::normalizeJisYen(vkCode, count, chars[i]);
+          ids.push_back(IOSXKeyResource::unicharToKeyID(ch));
         }
         adjustAltGrModifier(ids, maskOut, isCommand);
         return mapVirtualKeyToKeyButton(vkCode);
