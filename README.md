@@ -29,8 +29,18 @@ Mac の種類は Apple メニューの「この Mac について」で確認で�
 
 - ￥ キーの単独の円記号（U+00A5）出力をバックスラッシュ（U+005C）に変換します。フォントによっては U+005C も ￥ と表示されます。Shift＋￥ のパイプ、他言語の記号、複数文字の変換結果、英数・かなは変更しません。
 - 変換はすべてのクライアントに適用されます。このキーで円記号そのものを送りたい場合には適しません。
-- 両版とも macOS 27.3.1 でビルドしたローカル署名版で、Apple 未公証です。OS に起動を拒否された場合は保護を無効化せず、ソースビルドを検討してください。すべての macOS バージョンでの動作を保証するものではありません。
+- 両版とも macOS 27.3.1 でビルドしたローカル署名版で、Apple 未公証です。すべての macOS バージョンでの動作を保証するものではありません。
 - Synergy との同時起動は避けてください。
+
+## 初回起動時に警告が出る場合
+
+Apple 未公証のため、初回起動時に開発元を確認できない旨の警告が表示されることがあります。このリポジトリの配布元から直接ダウンロードし、ZIP の SHA-256 が公開されたチェックサムと一致することを確認してください。入手元を信頼できると判断した場合のみ、次の手順でアプリ単位の例外を設定できます。
+
+1. Deskflow.app を開く操作を一度行います。
+2. システム設定の「プライバシーとセキュリティ」で「このまま開く」を選びます。
+3. 再表示された警告を確認し、開く意思がある場合だけ「開く」を選びます。
+
+破損やマルウェア検出の警告が出た場合は起動せず、配布元から再取得するか開発元に確認してください。チェックサムが一致しても安全性を保証するものではありません。Mac 全体のセキュリティ保護を無効にする必要はありません。組織が管理する Mac などで例外を設定できない場合は、管理者に確認するかソースビルドを検討してください。詳しくは[Apple サポート：Macでアプリを安全に開く](https://support.apple.com/ja-jp/102445)をご覧ください。
 
 ## ソース・ライセンス
 
@@ -46,4 +56,8 @@ git clone --branch mac-jis-v1.27.0 https://github.com/saburahu/deskflow-jis.git 
 
 Share your Mac's keyboard and mouse with a Windows PC, without losing the backslash key when using a Japanese JIS keyboard. This unofficial Deskflow 1.27.0 macOS build sends a backslash (U+005C) when the JIS Yen key produces a single yen sign (U+00A5), making Windows paths easy to type. Other symbols, including Shift+Yen (pipe), retain the original handling.
 
-Both Apple Silicon and Intel Mac builds have been tested as servers with a Windows Deskflow client. Choose the download for your Mac above; the Intel build requires macOS 15 or later. The conversion applies to all clients. Builds are locally signed, not Apple-notarized, and provided without warranty. See the build instructions and NOTICE for details and licenses. Use the mac-jis-v1.27.0 branch for Deskflow; the default branch retains historical Synergy sources.
+Both Apple Silicon and Intel Mac builds have been tested as servers with a Windows Deskflow client. Choose the download for your Mac above; the Intel build requires macOS 15 or later. The conversion applies to all clients. Builds are locally signed, not Apple-notarized, and provided without warranty.
+
+For an initial unidentified-developer or notarization warning, download the ZIP directly from this repository’s release page and verify that its SHA-256 matches the listed checksum. Only proceed if you trust the source. Try opening Deskflow.app once, then use **Open Anyway** under System Settings > Privacy & Security and confirm **Open** if you choose to proceed. This creates an exception for this app only. If macOS warns that the app is damaged or detects malware, do not open it; obtain a fresh copy or contact the developer. A matching checksum does not guarantee safety. Do not disable system-wide security protection. Managed Macs may not allow this exception. See [Apple Support: Safely open apps on your Mac](https://support.apple.com/en-us/102445).
+
+See the build instructions and NOTICE for details and licenses. Use the mac-jis-v1.27.0 branch for Deskflow; the default branch retains historical Synergy sources.
